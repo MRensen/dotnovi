@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dotnovi-backend
+  labels:
+    app: dotnovi
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: dotnovi
+  template:
+    metadata:
+      labels:
+        app: dotnovi
+    spec:
+      containers:
+        - name: backend
+          image: dotnovi:latest
+          ports:
+            - containerPort: 3000
+          env:
+            - name: DATABASE_URL
+              value: "postgresql://dotnovi:devops123@dotnovi-db:5432/dotnovi"
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "256Mi"
+              cpu: "500m"

@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dotnovi-db
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dotnovi-db
+  template:
+    metadata:
+      labels:
+        app: dotnovi-db
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_USER
+              value: dotnovi
+            - name: POSTGRES_PASSWORD
+              value: devops123
+            - name: POSTGRES_DB
+              value: dotnovi
+          volumeMounts:
+            - name: init-sql
+              mountPath: /docker-entrypoint-initdb.d/init.sql
+              subPath: init.sql
+      volumes:
+        - name: init-sql
+          configMap:
+            name: dotnovi-db-init
